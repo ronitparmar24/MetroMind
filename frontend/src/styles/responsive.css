@@ -43,6 +43,13 @@
   .mm-hero__subtitle {
     font-size: 1rem;
   }
+  /* mobile.css gives links a 44px touch target; match it on every fact so rows stay evenly spaced */
+  .mm-hero__facts {
+    row-gap: 0;
+  }
+  .mm-hero__fact {
+    min-height: 44px;
+  }
   .mm-features-grid {
     grid-template-columns: 1fr;
   }
@@ -82,16 +89,6 @@
   }
   .mm-testimonials-grid {
     grid-template-columns: 1fr;
-  }
-  .mm-trusted__logos {
-    gap: 16px;
-  }
-  .mm-trusted__item {
-    min-width: 100px;
-    padding: 8px 12px;
-  }
-  .mm-trusted__name {
-    font-size: 1rem;
   }
   .mm-comparison {
     margin: 0 -8px;

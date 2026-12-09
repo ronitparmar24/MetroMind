@@ -204,13 +204,6 @@ const FAQS = [
   { q: 'Which metro lines are supported?', a: 'MetroMind covers both the Blue Line (Thaltej → Vastral) and the Red Line (Motera → Gyaspur) — all 32 stations across the GMRC network.' },
 ];
 
-const TRUSTED_BY = [
-  { name: 'GMRC', desc: 'Gujarat Metro Rail Corporation' },
-  { name: 'GTU', desc: 'Gujarat Technological University' },
-  { name: 'LJIET', desc: 'LJ Institute of Engineering' },
-  { name: 'AUDA', desc: 'Ahmedabad Urban Development' },
-];
-
 const levelColors = { low: 'var(--mm-green)', med: 'var(--mm-amber)', high: 'var(--mm-red)' };
 const levelLabels = { low: 'Low', med: 'Medium', high: 'High' };
 
@@ -356,35 +349,21 @@ export default function Landing() {
                 </Link>
                 <Link to="/login" className="mm-btn mm-btn--ghost mm-btn--lg">Sign In</Link>
               </div>
-              {/* Trust badges */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '24px', flexWrap: 'wrap' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', color: 'var(--mm-text-3)' }}>
-                  <i className="fas fa-shield-alt" style={{ color: '#22c55e' }} /> 256-bit encrypted
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', color: 'var(--mm-text-3)' }}>
-                  <i className="fas fa-users" style={{ color: 'var(--mm-primary)' }} /> 12,000+ users
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px', color: 'var(--mm-text-3)' }}>
-                  <i className="fas fa-star" style={{ color: '#f59e0b' }} /> 4.9 rating
-                </div>
+              {/* Project facts — verifiable, no usage numbers */}
+              <div className="mm-hero__facts">
+                <span className="mm-hero__fact">
+                  <i className="fab fa-react" style={{ color: '#06b6d4' }} /> React · Express · Django ML
+                </span>
+                <span className="mm-hero__fact">
+                  <i className="fas fa-subway" style={{ color: 'var(--mm-primary)' }} /> 32-station crowd model
+                </span>
+                <a className="mm-hero__fact" href="https://github.com/ronitparmar24/MetroMind"
+                  target="_blank" rel="noopener noreferrer" aria-label="Open source on GitHub">
+                  <i className="fab fa-github" /> Open source
+                </a>
               </div>
             </div>
             <div><CrowdForecast /></div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════ TRUSTED BY ═══════════ */}
-      <section className="mm-trusted">
-        <div className="container">
-          <p className="mm-trusted__label">Trusted by organizations across Gujarat</p>
-          <div className="mm-trusted__logos">
-            {TRUSTED_BY.map(org => (
-              <div className="mm-trusted__item" key={org.name}>
-                <span className="mm-trusted__name">{org.name}</span>
-                <span className="mm-trusted__desc">{org.desc}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -605,7 +584,7 @@ export default function Landing() {
           <Reveal>
             <h2 className="mm-cta__title">Ready to commute smarter?</h2>
             <p className="mm-cta__desc">
-              Join 12,000+ Ahmedabad commuters. Free forever, no credit card required. Get ₹500 welcome bonus.
+              Free forever, no credit card required. Get ₹500 welcome bonus.
             </p>
             <div className="mm-cta__actions">
               <Link to="/register" className="mm-btn mm-btn--white mm-btn--lg">
