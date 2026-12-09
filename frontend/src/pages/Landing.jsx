@@ -138,7 +138,7 @@ function FaqItem({ q, a, open, onClick }) {
 }
 
 /* ═══ DATA ═══ */
-const SECTION_IDS = ['features', 'how-it-works', 'comparison', 'network', 'testimonials', 'faq'];
+const SECTION_IDS = ['features', 'how-it-works', 'comparison', 'network', 'faq'];
 
 const HERO_STATIONS = [
   { name: 'Thaltej',         level: 'low',  pct: 28 },
@@ -149,17 +149,17 @@ const HERO_STATIONS = [
 ];
 
 const FEATURES = [
-  { icon: 'fas fa-brain',          title: 'AI Crowd Prediction',   desc: 'ML-powered forecasts tell you exactly how packed your train will be — before you even tap "Book."', color: '#4F46E5' },
+  { icon: 'fas fa-brain',          title: 'AI Crowd Prediction',   desc: 'A scikit-learn model estimates how crowded your station will be at the time you plan to travel — before you tap "Book."', color: '#4F46E5' },
   { icon: 'fas fa-route',          title: 'Smart Route Engine',    desc: 'Compare direct vs. interchange routes instantly — fare, travel time, and crowd level side by side.', color: '#7C3AED' },
   { icon: 'fas fa-qrcode',         title: 'QR Ticketing',          desc: 'One-tap booking, instant QR codes. Group tickets with individual passenger scans, no queues.', color: '#06b6d4' },
   { icon: 'fas fa-chart-line',     title: 'Travel Analytics',      desc: 'Weekly digests, heatmaps, spending insights, and your unique commute personality profile.', color: '#f59e0b' },
   { icon: 'fas fa-leaf',           title: 'Carbon Dashboard',      desc: 'Track real CO₂ savings with every metro ride. Watch your sustainability passport grow trip by trip.', color: '#22c55e' },
-  { icon: 'fas fa-satellite-dish', title: 'Live Train Tracking',   desc: 'Real-time arrivals with delay predictions and platform change alerts pushed to your phone.', color: '#ef4444' },
+  { icon: 'fas fa-satellite-dish', title: 'Live Train Board',      desc: 'Departures and train positions for both lines with on-time status, driven by a simulated schedule until a real GMRC feed is connected.', color: '#ef4444' },
 ];
 
 const STEPS = [
   { num: '01', title: 'Pick Stations',   desc: 'Choose origin & destination from 32+ stations across the Blue and Red metro lines.', icon: 'fas fa-map-marker-alt' },
-  { num: '02', title: 'Get AI Forecast', desc: 'Our scikit-learn model predicts crowd density for your specific departure time — updated every 60 seconds.', icon: 'fas fa-robot' },
+  { num: '02', title: 'Get AI Forecast', desc: 'A random-forest model rates the crowd at your station as low, medium or high for your departure time.', icon: 'fas fa-robot' },
   { num: '03', title: 'Book & Scan',     desc: 'Pay from your wallet, get an animated QR ticket, and scan at the gate. Group bookings supported.', icon: 'fas fa-qrcode' },
 ];
 
@@ -175,13 +175,6 @@ const STATIONS_LIVE = [
   { name: 'Kankaria East',   level: 'high', line: 'red' },
 ];
 
-const TESTIMONIALS = [
-  { name: 'Priya Sharma', role: 'Daily commuter, Thaltej → Kalupur', text: 'The crowd prediction is scarily accurate. I used to spend 20 minutes waiting for a less crowded train — now I check MetroMind and pick the right departure instantly.', rating: 5, avatar: '👩‍💼' },
-  { name: 'Rajesh Patel', role: 'B.Tech Student, GTU', text: 'QR ticketing saved me from standing in queue every morning. The group booking feature is perfect when I travel with classmates.', rating: 5, avatar: '👨‍🎓' },
-  { name: 'Meera Desai', role: 'Software Engineer, SG Highway', text: 'The carbon tracking feature made me realize how much CO₂ I save by taking metro. My sustainability passport is my pride!', rating: 4, avatar: '👩‍💻' },
-  { name: 'Amit Joshi', role: 'Business Owner, Old City', text: 'Route comparison is brilliant. I can see fare + crowd + time for direct vs interchange routes. Saves both money and time.', rating: 5, avatar: '👨‍💼' },
-];
-
 const COMPARISON = [
   { feature: 'AI Crowd Prediction', metromind: true,  others: false },
   { feature: 'QR Ticketing',         metromind: true,  others: true },
@@ -189,7 +182,7 @@ const COMPARISON = [
   { feature: 'Digital Wallet',       metromind: true,  others: true },
   { feature: 'Carbon Tracking',      metromind: true,  others: false },
   { feature: 'Travel Personality',   metromind: true,  others: false },
-  { feature: 'Live Train Tracking',  metromind: true,  others: true },
+  { feature: 'Live Train Board',     metromind: true,  others: true },
   { feature: 'Monthly Pass',         metromind: true,  others: true },
   { feature: 'Group Booking',        metromind: true,  others: false },
   { feature: 'Anomaly Detection',    metromind: true,  others: false },
@@ -197,11 +190,12 @@ const COMPARISON = [
 
 const FAQS = [
   { q: 'Is MetroMind free to use?', a: 'Yes! MetroMind is completely free. You even get a ₹500 welcome bonus in your digital wallet when you sign up.' },
-  { q: 'How accurate is the crowd prediction?', a: 'Our scikit-learn model trained on 18 months of GMRC ridership data achieves 94% accuracy. Predictions are updated every 60 seconds during operating hours.' },
+  { q: 'How accurate is the crowd prediction?', a: 'The crowd model is a scikit-learn random forest trained on 500 simulated Ahmedabad Metro bookings (no public GMRC ridership data was available). On a held-out, time-ordered test split it gets the crowd level (low / medium / high) right 71% of the time; a gradient-boosting model scores 75% and is kept for comparison. Treat predictions as estimates.' },
   { q: 'Can I book tickets for a group?', a: 'Absolutely! You can book up to 6 passengers per ticket. Each passenger gets an individual QR code for gate scanning.' },
   { q: 'What payment methods are supported?', a: 'Currently, you can top up your MetroMind wallet via UPI, debit card, or net banking. All ticket payments are deducted from your wallet balance.' },
-  { q: 'Is my data safe?', a: 'Yes. Passwords are hashed with bcrypt (12 rounds), sessions use JWT tokens, and all communication is encrypted with 256-bit TLS. We never share personal data with third parties.' },
-  { q: 'Which metro lines are supported?', a: 'MetroMind covers both the Blue Line (Thaltej → Vastral) and the Red Line (Motera → Gyaspur) — all 32 stations across the GMRC network.' },
+  { q: 'Is my data safe?', a: 'Passwords are hashed with bcrypt (12 rounds), sessions use JWT tokens, and all traffic is encrypted over HTTPS.' },
+  { q: 'Which metro lines are supported?', a: 'MetroMind covers the Blue Line (Thaltej → Vastral) and the Red Line (Motera → Gyaspur) — all 32 stations on those two lines.' },
+  { q: 'Is this an official GMRC app?', a: 'No. MetroMind is an independent student project by Ronit Parmar (B.Tech IT, LJIET Ahmedabad). It is not affiliated with Gujarat Metro Rail Corporation, and tickets booked here are not valid for travel on the metro.' },
 ];
 
 const levelColors = { low: 'var(--mm-green)', med: 'var(--mm-amber)', high: 'var(--mm-red)' };
@@ -213,10 +207,10 @@ function CrowdForecast() {
     <div className="mm-forecast">
       <div className="mm-forecast__header">
         <div className="mm-forecast__title">
-          <i className="fas fa-chart-bar" /> Blue Line — Live Crowd
+          <i className="fas fa-chart-bar" /> Blue Line — Crowd Forecast
         </div>
         <span className="mm-forecast__live">
-          <span className="mm-forecast__live-dot" /> Live
+          <span className="mm-forecast__live-dot" /> Example
         </span>
       </div>
       <div className="mm-forecast__stations">
@@ -237,17 +231,6 @@ function CrowdForecast() {
   );
 }
 
-/* ═══ STAR RATING ═══ */
-function Stars({ count }) {
-  return (
-    <div style={{ display: 'flex', gap: '2px' }}>
-      {[1,2,3,4,5].map(i => (
-        <span key={i} style={{ color: i <= count ? '#f59e0b' : '#e2e8f0', fontSize: '14px' }}>★</span>
-      ))}
-    </div>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════════
    MAIN COMPONENT
    ═══════════════════════════════════════════════════════════ */
@@ -256,26 +239,6 @@ export default function Landing() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const activeSection = useActiveSection(SECTION_IDS);
-
-  const [stats, setStats] = useState({
-    activeCommuters: '12000',
-    dailyPredictions: '500',
-    mlAccuracy: '94',
-    stations: '32',
-    co2Saved: '2400',
-  });
-
-  useEffect(() => {
-    import('../api/public.api').then(({ getLandingStats }) => {
-      getLandingStats()
-        .then(res => {
-          if (res.data?.success) {
-            setStats(res.data.stats);
-          }
-        })
-        .catch(console.error);
-    });
-  }, []);
 
   // Always follow OS/system theme on this public page
   useSystemTheme();
@@ -307,7 +270,6 @@ export default function Landing() {
                 { id: 'features', label: 'Features' },
                 { id: 'how-it-works', label: 'How it Works' },
                 { id: 'network', label: 'Network' },
-                { id: 'testimonials', label: 'Reviews' },
                 { id: 'faq', label: 'FAQ' },
               ].map(link => (
                 <a key={link.id} href={`#${link.id}`}
@@ -372,12 +334,12 @@ export default function Landing() {
       <section className="mm-stats">
         <div className="container">
           <div className="mm-stats__inner">
+            {/* Facts about the app itself — no usage numbers */}
             {[
-              { val: stats.activeCommuters.toString(), suffix: '+', label: 'Active Commuters', icon: 'fas fa-users' },
-              { val: stats.dailyPredictions.toString(), suffix: '+', label: 'Daily Predictions', icon: 'fas fa-chart-line' },
-              { val: stats.mlAccuracy.toString(), suffix: '%', label: 'ML Accuracy', icon: 'fas fa-bullseye' },
-              { val: stats.stations.toString(), suffix: '',  label: 'Stations', icon: 'fas fa-subway' },
-              { val: stats.co2Saved.toString(), suffix: 'kg', label: 'CO₂ Saved', icon: 'fas fa-leaf' },
+              { val: '32', suffix: '', label: 'Stations', icon: 'fas fa-subway' },
+              { val: '2',  suffix: '', label: 'Metro Lines', icon: 'fas fa-route' },
+              { val: '5',  suffix: '', label: 'ML Models', icon: 'fas fa-brain' },
+              { val: '6',  suffix: '', label: 'Passengers per Booking', icon: 'fas fa-users' },
             ].map(s => (
               <div className="mm-stat" key={s.label}>
                 <div className="mm-stat__icon"><i className={s.icon} /></div>
@@ -397,7 +359,7 @@ export default function Landing() {
               <div className="mm-section__eyebrow">Features</div>
               <h2 className="mm-section__title">Everything you need for smarter commuting</h2>
               <p className="mm-section__desc">
-                Six powerful tools built on real GMRC ridership data and machine learning — not generic transit features.
+                Six tools built around a crowd-prediction model — not generic transit features.
               </p>
             </div>
           </Reveal>
@@ -494,10 +456,10 @@ export default function Landing() {
         <div className="container">
           <Reveal>
             <div className="mm-section__header">
-              <div className="mm-section__eyebrow">Live Network</div>
-              <h2 className="mm-section__title">Real-time crowd across 32 stations</h2>
+              <div className="mm-section__eyebrow">Network</div>
+              <h2 className="mm-section__title">Crowd levels across the network</h2>
               <p className="mm-section__desc">
-                ML predictions updated every 60 seconds from our scikit-learn pipeline trained on 18 months of GMRC data.
+                A preview of the crowd levels MetroMind's model produces. Sign in to get predictions for your own trips.
               </p>
             </div>
           </Reveal>
@@ -520,44 +482,14 @@ export default function Landing() {
           <Reveal>
             <div className="mm-network__note">
               <i className="fas fa-info-circle" />
-              <span>Crowd levels are ML predictions, not static mock data. Updated in real-time during metro operating hours (6 AM – 10 PM).</span>
+              <span>These cards show sample crowd levels. Inside the app, crowd levels come from the ML model for the station and time you choose.</span>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* ═══════════ TESTIMONIALS ═══════════ */}
-      <section className="mm-section mm-section--alt" id="testimonials">
-        <div className="container">
-          <Reveal>
-            <div className="mm-section__header">
-              <div className="mm-section__eyebrow">Testimonials</div>
-              <h2 className="mm-section__title">Loved by Ahmedabad commuters</h2>
-              <p className="mm-section__desc">Join thousands who've made their daily commute smarter.</p>
-            </div>
-          </Reveal>
-          <div className="mm-testimonials-grid">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={i} delay={i * 100}>
-                <div className="mm-testimonial">
-                  <Stars count={t.rating} />
-                  <p className="mm-testimonial__text">"{t.text}"</p>
-                  <div className="mm-testimonial__author">
-                    <div className="mm-testimonial__avatar">{t.avatar}</div>
-                    <div>
-                      <div className="mm-testimonial__name">{t.name}</div>
-                      <div className="mm-testimonial__role">{t.role}</div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* ═══════════ FAQ ═══════════ */}
-      <section className="mm-section" id="faq">
+      <section className="mm-section mm-section--alt" id="faq">
         <div className="container">
           <Reveal>
             <div className="mm-section__header">
@@ -615,10 +547,8 @@ export default function Landing() {
                 Intelligent urban transit for Ahmedabad.<br />Predict. Book. Travel.
               </p>
               <div className="mm-footer__socials">
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="Twitter"><i className="fab fa-twitter" /></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="Instagram"><i className="fab fa-instagram" /></a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="LinkedIn"><i className="fab fa-linkedin-in" /></a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="GitHub"><i className="fab fa-github" /></a>
+                <a href="https://github.com/ronitparmar24/MetroMind" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="MetroMind on GitHub"><i className="fab fa-github" /></a>
+                <a href="https://linkedin.com/in/ronit-parmar" target="_blank" rel="noopener noreferrer" className="mm-footer__social" aria-label="Ronit Parmar on LinkedIn"><i className="fab fa-linkedin-in" /></a>
               </div>
             </div>
             <div>
@@ -635,7 +565,7 @@ export default function Landing() {
               <h6 className="mm-footer__heading">Support</h6>
               <ul className="mm-footer__links">
                 <li><a href="tel:155370">Emergency — 155370</a></li>
-                <li><a href="mailto:contact@metromind.in">Contact Us</a></li>
+                <li><a href="https://github.com/ronitparmar24/MetroMind/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><Link to="/feedback">Feedback</Link></li>
               </ul>
@@ -656,7 +586,7 @@ export default function Landing() {
           </div>
           <div className="mm-footer__bottom">
             <small>© 2026 MetroMind. Built by Ronit Parmar, B.Tech IT, LJIET Ahmedabad.</small>
-            <small>Made for Gujarat Metro Rail Corporation (GMRC)</small>
+            <small>Independent student project · Not affiliated with GMRC</small>
           </div>
         </div>
       </footer>

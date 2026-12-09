@@ -882,7 +882,7 @@ export default function Register() {
               marginTop: '12px', fontSize: '10px', color: '#94a3b8',
             }}>
               <span className="material-symbols-outlined" style={{ fontSize: '12px' }}>verified_user</span>
-              256-bit encrypted · Your data stays private
+              Encrypted over HTTPS · Your data stays private
             </div>
           )}
         </div>
