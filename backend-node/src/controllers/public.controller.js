@@ -13,14 +13,12 @@ const getLandingStats = async (req, res, next) => {
     ]);
     const realCo2Saved = co2Agg.length > 0 ? co2Agg[0].total : 0;
 
-    // Pad the numbers for a realistic landing page appearance
-    // If the DB only has 2 users, it will show 12,002
+    // Real counts only. The landing page no longer shows usage numbers; anything
+    // served here must match the database.
     const stats = {
-      activeCommuters: 12000 + userCount,
-      dailyPredictions: 500 + Math.floor(userCount * 1.5), // Realistic approximation
-      mlAccuracy: 94, // Hardcoded standard model accuracy
-      stations: 32, // Fixed physical stations in Phase 1+2
-      co2Saved: Math.round(2400 + realCo2Saved),
+      registeredUsers: userCount,
+      stations: 32, // Blue + Red lines
+      co2SavedKg: Math.round(realCo2Saved),
     };
 
     res.json({ success: true, stats });

@@ -1,6 +1,6 @@
 ### 1. Project Overview
 * **Project Name:** MetroMind
-* **Purpose of the Project:** An Intelligent Urban Transit Ticket-Booking Platform designed specifically for the Gujarat Metro Rail Corporation (GMRC) in Ahmedabad.
+* **Purpose of the Project:** An Intelligent Urban Transit Ticket-Booking Platform designed around the Ahmedabad Metro network. An independent student project, not affiliated with Gujarat Metro Rail Corporation (GMRC).
 * **What real-world problem it solves:** It modernizes traditional metro transit operations by integrating digital ticket booking, real-time journey planning, smart wallets, and gamified eco-friendly tracking, while simultaneously using machine learning to predict crowd congestion and help commuters make informed travel decisions.
 * **Target Users:** Daily metro commuters, casual riders, tourists, and transit administrators in Ahmedabad.
 
@@ -35,11 +35,11 @@ The platform is built on a tightly coupled microservices architecture utilizing 
 
 ### 6. Core Features
 * **Smart Ticket Booking:** End-to-end ticket generation with dynamic QR codes and downloadable PDF receipts.
-* **AI Crowd Prediction:** Real-time forecasting of train and station congestion using machine learning regression and classification models.
+* **AI Crowd Prediction:** On-demand forecasting of station congestion using machine learning regression and classification models, trained on 500 simulated bookings (random forest: 71% held-out accuracy).
 * **Journey Planner & Fare Calculator:** Intelligent routing across the metro network with automated fare calculation.
 * **Wallet & Pass Management:** Digital wallets, physical MetroCard linking, and monthly pass subscriptions.
 * **Carbon Passport:** Gamified tracking of CO₂ saved by using public transit, rewarding users with achievements.
-* **Live Trains & Analytics:** Dashboards tracking live trains, spending habits, and historical travel data.
+* **Live Trains & Analytics:** A live-train board driven by a simulated schedule, plus dashboards for spending habits and historical travel data.
 * **Safety & Support:** Emergency SOS functionality, feedback collection, and a Lost & Found reporting system.
 
 ### 7. Backend Responsibilities (Node.js)
@@ -53,7 +53,7 @@ The React SPA delivers a highly responsive, modern user interface. It securely c
 
 ### 10. API Summary
 * **Auth APIs** (`/api/auth`): Handles secure user registration, login, and OAuth validation.
-* **Ticket & Journey APIs** (`/api/tickets`, `/api/routes`, `/api/liveTrains`): Manages booking transactions, journey planning, and real-time transit tracking.
+* **Ticket & Journey APIs** (`/api/tickets`, `/api/routes`, `/api/liveTrains`): Manages booking transactions, journey planning, and the simulated live-train board.
 * **Finance APIs** (`/api/wallet`, `/api/pass`, `/api/metrocard`): Controls wallet balances, financial transaction logs, and physical card subscriptions.
 * **Intelligence APIs** (`/api/predict`, `/api/analytics`): Fetches ML crowd predictions and statistical travel data (proxied to Django).
 * **Utility APIs** (`/api/feedback`, `/api/lostfound`, `/api/weather`): Manages user feedback, lost items, and environmental data.
@@ -99,7 +99,7 @@ The project utilizes **MongoDB** via Mongoose, structured into 11 relational-sty
 * 🚄 Comprehensive intelligent transit platform built for the Gujarat Metro.
 * ⚛️ Modern React (Vite) frontend with Recharts-powered interactive analytics.
 * 🛡️ Dual-backend microservices architecture (Node.js + Python/Django).
-* 🧠 Built-in machine learning pipelines for real-time station crowd prediction.
+* 🧠 Built-in machine learning pipelines for on-demand station crowd prediction.
 * 🔒 Secure API Gateway pattern preventing direct exposure of the ML server.
 * 💳 Complete financial ecosystem (Digital Wallet, MetroCard, Monthly Passes).
 * 🌱 Gamified 'Carbon Passport' tracking CO₂ savings for sustainable commuting.

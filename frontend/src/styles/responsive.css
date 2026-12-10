@@ -26,9 +26,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 32px;
   }
-  .mm-testimonials-grid {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 /* ─── Small Tablet / Large Phone (≤768px) ─── */
@@ -87,9 +84,6 @@
     text-align: center;
     gap: 4px;
   }
-  .mm-testimonials-grid {
-    grid-template-columns: 1fr;
-  }
   .mm-comparison {
     margin: 0 -8px;
     border-radius: var(--mm-radius);
@@ -131,8 +125,10 @@
     font-size: 0.6875rem;
   }
   .mm-stats__inner {
+    /* 4 facts sit as a tidy 2×2 grid on phones instead of wrapping 3 + 1 */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
-    justify-content: space-around;
   }
   .mm-stat__value {
     font-size: 1.5rem;
@@ -186,9 +182,6 @@
   .mm-faq-item__a {
     padding: 0 16px 14px;
     font-size: 0.8125rem;
-  }
-  .mm-testimonial {
-    padding: 20px;
   }
   .mm-comparison__table thead th:first-child,
   .mm-comparison__table tbody td:first-child {

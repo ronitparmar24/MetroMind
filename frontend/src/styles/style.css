@@ -323,7 +323,11 @@
    ═══════════════════════════════════════════════════ */
 .mm-hero {
   padding: 120px 0 80px;
-  min-height: calc(100vh - 64px);
+  /* Fill the whole first screen. The navbar is position: fixed and floats over the hero
+     (the 120px top padding already clears it), so subtracting its 64px here left a strip
+     at the bottom where the next section peeked in. svh = the stable viewport height. */
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   position: relative;
@@ -1165,77 +1169,6 @@ a.mm-hero__fact:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-/* ═══════════════════════════════════════════════════
-   TESTIMONIALS — card grid
-   ═══════════════════════════════════════════════════ */
-.mm-testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.mm-testimonial {
-  background: rgba(255,255,255,0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226,232,240,0.6);
-  border-radius: var(--mm-radius-lg);
-  padding: 28px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-.mm-testimonial::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #4F46E5, #7C3AED);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.mm-testimonial:hover::before {
-  opacity: 1;
-}
-[data-theme="dark"] .mm-testimonial {
-  background: rgba(15,23,42,0.6);
-  border-color: rgba(255,255,255,0.06);
-}
-.mm-testimonial:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(79,70,229,0.08);
-}
-.mm-testimonial__text {
-  font-size: 0.9375rem;
-  color: var(--mm-text-2);
-  line-height: 1.6;
-  margin: 12px 0 20px;
-  font-style: italic;
-}
-.mm-testimonial__author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.mm-testimonial__avatar {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--mm-primary-light), rgba(124,58,237,0.08));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-}
-.mm-testimonial__name {
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--mm-text);
-}
-.mm-testimonial__role {
-  font-size: 0.75rem;
-  color: var(--mm-text-3);
-  margin-top: 1px;
 }
 
 /* ═══════════════════════════════════════════════════
