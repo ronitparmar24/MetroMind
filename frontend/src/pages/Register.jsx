@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { registerUser, googleLogin as googleLoginApi, verifyOtp, resendOtp, checkPasswordPwnedApi } from '../api/auth.api';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../components/common/Toast';
+import PasswordToggle from '../components/common/PasswordToggle';
 import { useSystemTheme } from '../hooks/useSystemTheme';
 import '../styles/auth.css';
 import { getRecaptchaToken, preloadRecaptcha } from '../utils/recaptcha';
@@ -686,11 +687,7 @@ export default function Register() {
                       onChange={(e) => update('password', e.target.value)}
                       placeholder="••••••••" required minLength={6} maxLength={15}
                       autoComplete="new-password" id="reg-password" style={{ paddingRight: '42px' }} />
-                    <button type="button" className="auth-pw-toggle" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowPw(prev => !prev); }}>
-                      <span className="material-symbols-outlined">
-                        {showPw ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
+                    <PasswordToggle shown={showPw} onToggle={() => setShowPw(prev => !prev)} controls="reg-password" />
                   </div>
                   {pwnedError && (
                     <div style={{
@@ -734,11 +731,7 @@ export default function Register() {
                       onChange={(e) => update('confirmPw', e.target.value)}
                       placeholder="••••••••" required maxLength={15}
                       autoComplete="new-password" id="reg-confirm" style={{ paddingRight: '42px' }} />
-                    <button type="button" className="auth-pw-toggle" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowCpw(prev => !prev); }}>
-                      <span className="material-symbols-outlined">
-                        {showCpw ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
+                    <PasswordToggle shown={showCpw} onToggle={() => setShowCpw(prev => !prev)} controls="reg-confirm" />
                   </div>
                 </div>
                 {form.confirmPw.length > 0 && (
