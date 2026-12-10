@@ -323,7 +323,11 @@
    ═══════════════════════════════════════════════════ */
 .mm-hero {
   padding: 120px 0 80px;
-  min-height: calc(100vh - 64px);
+  /* Fill the whole first screen. The navbar is position: fixed and floats over the hero
+     (the 120px top padding already clears it), so subtracting its 64px here left a strip
+     at the bottom where the next section peeked in. svh = the stable viewport height. */
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   position: relative;
