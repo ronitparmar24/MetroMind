@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react';
 
 const CONTACTS = [
-  { label: 'Metro Control Room', number: '079-2657-2900', icon: '🚇', color: '#6366f1', desc: '24/7 metro helpline' },
+  // GMRC's Ahmedabad Metro customer care, per gujaratmetrorail.com/ahmedabad/contact-us.
+  { label: 'Metro Helpline',     number: '079-2296-0123', icon: '🚇', color: '#6366f1', desc: 'GMRC customer care' },
   { label: 'Police',             number: '100',           icon: '🚔', color: '#3b82f6', desc: 'Emergency response' },
   { label: 'Ambulance',          number: '108',           icon: '🚑', color: '#ef4444', desc: 'Medical emergency' },
   { label: 'Fire Brigade',       number: '101',           icon: '🚒', color: '#f97316', desc: 'Fire & rescue' },

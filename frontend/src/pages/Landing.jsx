@@ -294,7 +294,7 @@ export default function Landing() {
             <div>
               <div className="mm-hero__eyebrow">
                 <span className="mm-hero__eyebrow-dot" />
-                Ahmedabad Metro · 32 Stations Live
+                Ahmedabad Metro · 32 Stations
               </div>
               <h1 className="mm-hero__title">
                 Know the crowd<br />before you{' '}
@@ -564,7 +564,9 @@ export default function Landing() {
             <div>
               <h6 className="mm-footer__heading">Support</h6>
               <ul className="mm-footer__links">
-                <li><a href="tel:155370">Emergency — 155370</a></li>
+                {/* GMRC's Ahmedabad Metro customer care, per gujaratmetrorail.com/ahmedabad/contact-us
+                    (the old 155370 is the Delhi Metro helpline). */}
+                <li><a href="tel:+917922960123">Metro Helpline — 079 2296 0123</a></li>
                 <li><a href="https://github.com/ronitparmar24/MetroMind/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><Link to="/feedback">Feedback</Link></li>
@@ -577,11 +579,6 @@ export default function Landing() {
                   <span className="mm-footer__tech-badge" key={t}>{t}</span>
                 ))}
               </div>
-              <h6 className="mm-footer__heading" style={{ marginTop: '20px' }}>Legal</h6>
-              <ul className="mm-footer__links">
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms of Service</a></li>
-              </ul>
             </div>
           </div>
           <div className="mm-footer__bottom">
