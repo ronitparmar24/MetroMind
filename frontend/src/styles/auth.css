@@ -385,25 +385,34 @@
   border-color: #4F46E5;
 }
 
-/* Password toggle */
+/* Password toggle (components/common/PasswordToggle.jsx).
+   It was a 22px button with the input around it, so a slightly off-centre tap
+   focused the field instead of revealing the password. Now it is a 40×40 target
+   filling the field's 42px right padding; the icon stays where it was. */
 .auth-pw-toggle {
   position: absolute;
-  right: 12px;
+  right: 2px;
   top: 50%;
   transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
   cursor: pointer;
   color: #94a3b8;
   background: none;
   border: none;
-  padding: 2px;
+  border-radius: 8px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: color 0.15s ease;
 }
 
 .auth-pw-toggle:hover { color: #475569; }
+.auth-pw-toggle:focus-visible { outline: 2px solid #4F46E5; outline-offset: -4px; }
 
 .auth-pw-toggle .material-symbols-outlined {
   position: static;

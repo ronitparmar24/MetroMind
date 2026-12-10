@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { loginUser, googleLogin as googleLoginApi, verifyOtp, resendOtp, forgotPassword, resetPassword } from '../api/auth.api';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../components/common/Toast';
+import PasswordToggle from '../components/common/PasswordToggle';
 import { useSystemTheme } from '../hooks/useSystemTheme';
 import '../styles/auth.css';
 import { getRecaptchaToken, preloadRecaptcha } from '../utils/recaptcha';
@@ -589,13 +590,9 @@ export default function Login() {
                       id="new-password" type={showPw ? 'text' : 'password'} className="auth-input"
                       value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Min 6 characters" minLength={6} autoComplete="new-password"
-                      autoFocus
+                      autoFocus style={{ paddingRight: '42px' }}
                     />
-                    <button type="button" className="auth-pw-toggle" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowPw(prev => !prev); }}>
-                      <span className="material-symbols-outlined">
-                        {showPw ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
+                    <PasswordToggle shown={showPw} onToggle={() => setShowPw(prev => !prev)} controls="new-password" />
                   </div>
                   {newPassword.length > 0 && newPassword.length < 6 && (
                     <p style={{ fontSize: '11px', color: '#f59e0b', margin: '4px 0 0', fontWeight: 500 }}>
@@ -730,11 +727,7 @@ export default function Login() {
                       placeholder="••••••••" required minLength={6}
                       autoComplete="current-password" style={{ paddingRight: '42px' }}
                     />
-                    <button type="button" className="auth-pw-toggle" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setShowPw(prev => !prev); }}>
-                      <span className="material-symbols-outlined">
-                        {showPw ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
+                    <PasswordToggle shown={showPw} onToggle={() => setShowPw(prev => !prev)} controls="login-password" />
                   </div>
                 </div>
 
